@@ -1,4 +1,4 @@
-# Session stack for Omarchy 4.5 on Fedora.
+# Session stack for Omarchy 4.6 on Fedora.
 # hyprland, quickshell, uwsm and xdg-desktop-portal-hyprland come from
 # copr:lionheartp/Hyprland. ghostty comes from copr:scottames/ghostty.
 # Fedora's own quickshell is 0.2 and cannot run this shell.
@@ -34,3 +34,22 @@ tesseract-langpack-fra
 zbar
 nautilus
 dnf5-plugins
+
+# Folio build and runtime dependencies (compiled against Fedora's Qt 6.11).
+cmake
+gcc-c++
+ninja-build
+pkgconf-pkg-config
+qt6-qtbase-devel
+qt6-qtbase-private-devel
+qt6-qtdeclarative-devel
+qt6-qtmultimedia
+qt6-qtsvg
+qt6-qtimageformats
+qt6-qtwayland
+glib2-devel
+fontconfig-devel
+wayland-devel
+zlib-ng-compat-devel
+libarchive
+xdg-utils

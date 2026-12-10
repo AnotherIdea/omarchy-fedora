@@ -1,15 +1,7 @@
-require("default.hypr.startup-cursor")
-
 -- GTK 4.20+ on Wayland drops Compose unless an input module is set.
 hl.env("GTK_IM_MODULE", "simple")
 
 hl.on("hyprland.start", function()
-  -- Applications inherit the user's cursor; only the compositor starts blank.
-  if omarchy_startup_cursor_pending then
-    hl.env("XCURSOR_PATH", omarchy_startup_cursor.path)
-    hl.env("XCURSOR_THEME", omarchy_startup_cursor.xcursor)
-  end
-
   -- Slow app launch fix -- set systemd and D-Bus activation vars before
   -- starting session services.
   hl.exec_cmd("dbus-update-activation-environment --systemd --all")
@@ -20,13 +12,14 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("systemctl --user start hyprland-session.service")
 
   hl.exec_cmd("omarchy-launch-shell")
+  hl.exec_cmd("omarchy-hyprland-software-rendering")
 
   -- Not an Arch install:
-  -- omarchy-provision-first-run would run the Arch user provisioner.
-  -- omarchy-powerprofiles-init would call powerprofilesctl; tuned stays in charge.
-  -- udiskie is not installed.
-  -- The clamshell monitor watcher rewrites outputs. Mirror lines belong in
-  -- the local ~/.config/hypr/monitors.lua, which this repo does not ship.
+  -- omarchy-provision-first-run / omarchy-provision-next-boot run Arch provisioners.
+  -- omarchy-browser-prewarm.service is an Arch user unit.
+  -- omarchy-powerprofiles-init calls powerprofilesctl; tuned stays in charge.
+  -- omarchy-hyprland-monitor-watch rewrites outputs; monitors.lua owns them here.
+  -- omarchy-drive-automount is left to Fedora's session automounting.
 
   -- herdr is a user binary, outside the Hyprland session PATH.
   local home = os.getenv("HOME") or ""

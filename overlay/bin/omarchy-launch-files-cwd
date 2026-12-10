@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# omarchy:summary=Launch Files in the active terminal's current directory
+
+cwd=$(omarchy-cmd-terminal-cwd)
+if command -v folio >/dev/null 2>&1; then
+  exec setsid uwsm-app -- folio "$cwd"
+fi
+
+# Arch's folio binary links against Qt 6.12; fall back to Nautilus on Fedora.
+exec setsid uwsm-app -- nautilus --new-window "$cwd"

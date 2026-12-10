@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Surgical Fedora edits on Omarchy 4.5 QML. Fails if an anchor moved."""
+"""Surgical Fedora edits on Omarchy 4.6 tree. Fails if an anchor moved."""
 
 import sys
 from pathlib import Path
@@ -26,6 +26,22 @@ REPLACEMENTS = {
       registry.pluginsDir
     ]""",
         '    command: ["omarchy-inotifywait", registry.pluginsDir]',
+    ),
+    "bin/omarchy-launch-screensaver": (
+        'exec /usr/lib/omarchy-screensaver/omarchy-screensaver "$@"',
+        'exec "${OMARCHY_PATH:-$HOME/.local/share/omarchy}/lib/omarchy-screensaver/omarchy-screensaver" "$@"',
+    ),
+    "bin/omarchy-system-lock": (
+        "screensaver='[/]usr/lib/omarchy-screensaver/omarchy-screensaver'",
+        "screensaver='[o]marchy-screensaver/omarchy-screensaver'",
+    ),
+    "bin/omarchy-debug-idle": (
+        "elif pgrep -f '[/]usr/lib/omarchy-screensaver/omarchy-screensaver' >/dev/null; then",
+        "elif pgrep -f '[o]marchy-screensaver/omarchy-screensaver' >/dev/null; then",
+    ),
+    "shell/plugins/services/idle/Service.qml": (
+        'command: ["pkill", "-f", "[/]usr/lib/omarchy-screensaver/omarchy-screensaver"]',
+        'command: ["pkill", "-f", "[o]marchy-screensaver/omarchy-screensaver"]',
     ),
 }
 
